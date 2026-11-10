@@ -4,15 +4,16 @@ public class BuahLokal extends Buah implements DapatDibuatJus {
 
     private String daerahAsal;
 
-    public BuahLokal(String nama, int harga, String daerahAsal) {
-        super(nama, harga);
+    public BuahLokal(String kodeBuah, String namaBuah, double hargaPerKg, String daerahAsal) throws Exception {
+        super(kodeBuah, namaBuah, hargaPerKg);
         this.daerahAsal = daerahAsal;
     }
 
     @Override
     public void tampilkanInfo() {
-        System.out.printf("[Lokal]   Nama: %-10s | Harga: Rp%-7d | Asal: %s%n",
-                super.getNama(), super.getHarga(), this.daerahAsal);
+
+        System.out.printf("[Lokal]   Nama: %-10s | Harga: Rp%-7.0f | Asal: %s\n",
+                super.getNamaBuah(), super.getHargaPerKg(), this.daerahAsal);
     }
 
     @Override

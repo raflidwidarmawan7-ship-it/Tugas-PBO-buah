@@ -1,8 +1,8 @@
-package com.rafli.smartfruitstore;
+package com.mycompany.smartfruitstore;
 
 import java.io.Serializable;
 
-public class Buah implements Serializable {
+public abstract class Buah implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
@@ -23,7 +23,15 @@ public class Buah implements Serializable {
         return namaBuah;
     }
 
+    public double getHargaPerKg() {
+        return hargaPerKg;
+    }
+
     public void tampilkanInfo() {
         System.out.printf("Kode: %-5s | Buah: %-15s | Harga/Kg: Rp %,.2f\n", kodeBuah, namaBuah, hargaPerKg);
     }
+
+    public abstract void caraKonsumsi();
+
+    public abstract void hitungMasaKedaluwarsa();
 }

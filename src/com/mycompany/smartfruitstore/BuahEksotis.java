@@ -1,37 +1,32 @@
 package com.mycompany.smartfruitstore;
 
-public class BuahEksotis extends Buah implements DapatDikupas, DapatDibuatJus {
-
-    private String kelangkaan;
-
-    public BuahEksotis(String nama, int harga, String kelangkaan) {
-        super(nama, harga);
-        this.kelangkaan = kelangkaan;
+public class BuahImport extends Buah implements DapatDikupas {
+    
+    private String negaraAsal;
+    
+    public BuahImport(String kodeBuah, String namaBuah, double hargaPerKg, String negaraAsal) throws Exception {
+        super(kodeBuah, namaBuah, hargaPerKg);
+        this.negaraAsal = negaraAsal;
     }
-
+    
     @Override
     public void tampilkanInfo() {
-        System.out.printf("[Eksotis] Nama: %-10s | Harga: Rp%-7d | Status: %s%n",
-                super.getNama(), super.getHarga(), this.kelangkaan);
+        System.out.printf("[Import]  Nama: %-10s | Harga: Rp%-7.0f | Negara: %s\n",
+                super.getNamaBuah(), super.getHargaPerKg(), this.negaraAsal);
     }
-
+    
     @Override
     public void caraKonsumsi() {
-        System.out.println("-> Cara Konsumsi: Harus dikupas dengan teknik khusus karena kulitnya keras.");
+        System.out.println("-> Cara Konsumsi: Sebaiknya dikupas terlebih dahulu sebelum dikonsumsi.");
     }
-
+    
     @Override
     public void hitungMasaKedaluwarsa() {
-        System.out.println("-> Aturan Kedaluwarsa: Tahan 3 hari saja, harus segera dikonsumsi.");
+        System.out.println("-> Aturan Kedaluwarsa: Tahan 14 hari di dalam lemari pendingin.");
     }
-
+    
     @Override
     public void prosesKupas() {
-        System.out.println("-> [PROSES KUPAS] Membelah kulit keras eksotis menggunakan alat potong khusus.");
-    }
-
-    @Override
-    public void buatJus(int sendokGula) {
-        System.out.println("-> [PROSES JUS] Buah eksotis diolah lambat dan ditambah " + sendokGula + " sendok gula.");
+        System.out.println("-> [PROSES KUPAS] Menggunakan pisau tajam untuk mengupas kulit buah import.");
     }
 }
