@@ -1,4 +1,4 @@
-package com.rafli.smartfruitstore;
+package com.mycompany.smartfruitstore;
 
 import java.io.FileWriter;
 import java.io.IOException;

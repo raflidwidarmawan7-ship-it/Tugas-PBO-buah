@@ -1,4 +1,4 @@
-package com.rafli.smartfruitstore;
+package com.mycompany.smartfruitstore;
 
 public class BuahTidakDitemukanException extends Exception {
     public BuahTidakDitemukanException(String message) {

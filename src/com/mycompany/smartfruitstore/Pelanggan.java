@@ -1,24 +1,18 @@
-package com.rafli.smartfruitstore;
+package com.mycompany.smartfruitstore;
 
-import java.io.Serializable;
-
-public class Pelanggan implements Serializable {
-
-    private static final long serialVersionUID = 1L;
-
+public class Pelanggan {
     private String idPelanggan;
-    private String nama;
-
-    public Pelanggan(String idPelanggan, String nama) {
+    private String namaPelanggan;
+    
+    public Pelanggan(String idPelanggan, String namaPelanggan) {
         this.idPelanggan = idPelanggan;
-        this.nama = nama;
+        this.namaPelanggan = namaPelanggan;
     }
-
-    public String getIdPelanggan() {
-        return idPelanggan;
-    }
-
-    public String getNama() {
-        return nama;
+    
+    public String getId() { return idPelanggan; }
+    public String getNama() { return namaPelanggan; }
+    
+    public void tampilkanPelanggan() {
+        System.out.println("ID: " + idPelanggan + " | Nama: " + namaPelanggan);
     }
 }
