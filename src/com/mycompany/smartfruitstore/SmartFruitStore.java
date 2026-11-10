@@ -1,156 +1,125 @@
-package com.mycompany.smartfruitstore;
+package com.rafli.smartfruitstore;
 
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class SmartFruitStore {
 
-    public static void cariBuah(String nama, Buah[] daftar, int jumlah) {
-        System.out.println("Mencari buah dengan Nama (Teks): " + nama);
-        boolean ditemukan = false;
-        for (int i = 0; i < jumlah; i++) {
-            if (daftar[i].getNama().equalsIgnoreCase(nama)) {
-                System.out.print("- Ditemukan: ");
-                daftar[i].tampilkanInfo();
-                ditemukan = true;
-            }
-        }
-        if (!ditemukan) {
-            System.out.println("Buah tidak ditemukan.");
-        }
-    }
-
-    public static void cariBuah(int harga, Buah[] daftar, int jumlah) {
-        System.out.println("Mencari buah dengan Harga (Angka): Rp" + harga);
-        boolean ditemukan = false;
-        for (int i = 0; i < jumlah; i++) {
-            if (daftar[i].getHarga() == harga) {
-                System.out.print("- Ditemukan: ");
-                daftar[i].tampilkanInfo();
-                ditemukan = true;
-            }
-        }
-        if (!ditemukan) {
-            System.out.println("Buah tidak ditemukan.");
-        }
-    }
-
-    public static void simulasiKonsumsi(Buah item) {
-        item.caraKonsumsi();
-    }
-
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
-        Buah[] daftarBuah = new Buah[10];
-        int jumlahBuah = 0;
+        TokoBuah toko = new TokoBuah("Smart Fruit Store Rafli");
+
+        toko.bukaToko();
+        toko.muatDataDariFile();
+
         boolean isRunning = true;
 
-        System.out.println("=====================================");
-        System.out.println("   SELAMAT DATANG DI SMART FRUIT     ");
-        System.out.println("=====================================");
-
         while (isRunning) {
-            System.out.println("\nMenu Utama:");
+            System.out.println("\n=== MENU UTAMA TOKO BUAH ===");
             System.out.println("1. Tambah Data Buah");
-            System.out.println("2. Lihat Daftar & Simulasi Proses");
-            System.out.println("3. Cari Buah");
-            System.out.println("4. Keluar");
-            System.out.print("Pilih Menu (1-4): ");
+            System.out.println("2. Lihat Daftar Buah");
+            System.out.println("3. Cari Buah (Demo Exception)");
+            System.out.println("4. Manajemen Pelanggan (HashMap)");
+            System.out.println("5. Transaksi Pembelian (Association)");
+            System.out.println("6. Baca Log Transaksi (File I/O Teks)");
+            System.out.println("7. Simpan & Keluar");
+            System.out.print("Pilih Menu: ");
 
-            int pilihan = scanner.nextInt();
-            scanner.nextLine();
+            try {
+                int pilihan = scanner.nextInt();
+                scanner.nextLine();
 
-            switch (pilihan) {
-                case 1 -> {
-                    if (jumlahBuah < daftarBuah.length) {
-                        System.out.println("\n-- Pilih Jenis Buah --");
-                        System.out.println("1. Buah Lokal");
-                        System.out.println("2. Buah Import");
-                        System.out.println("3. Buah Eksotis");
-                        System.out.print("Pilihan (1/2/3): ");
-                        int jenis = scanner.nextInt();
+                switch (pilihan) {
+                    case 1 -> {
+                        System.out.print("Kode Buah: ");
+                        String kode = scanner.nextLine();
+                        System.out.print("Nama Buah: ");
+                        String nama = scanner.nextLine();
+                        System.out.print("Harga per Kg: ");
+                        double harga = scanner.nextDouble();
                         scanner.nextLine();
 
-                        System.out.print("Masukkan Nama Buah: ");
-                        String namaBaru = scanner.nextLine();
-                        System.out.print("Masukkan Harga: Rp");
-                        int hargaBaru = scanner.nextInt();
+                        toko.tambahBuah(new Buah(kode, nama, harga));
+                    }
+                    case 2 ->
+                        toko.lihatSemuaBuah();
+                    case 3 -> {
+                        System.out.print("Masukkan Nama Buah yang dicari: ");
+                        String keyword = scanner.nextLine();
+
+                        try {
+                            toko.cariBuah(keyword);
+                        } catch (BuahTidakDitemukanException e) {
+                            System.out.println("Peringatan: " + e.getMessage());
+                        } finally {
+                            System.out.println("-> Sesi pencarian selesai dieksekusi.");
+                        }
+                    }
+                    case 4 -> {
+                        System.out.println("\n-- Kelola Pelanggan --");
+                        System.out.println("1. Tambah Pelanggan Baru");
+                        System.out.println("2. Cari Pelanggan via ID");
+                        System.out.println("3. Lihat Semua Pelanggan");
+                        System.out.print("Pilih: ");
+                        int menuP = scanner.nextInt();
                         scanner.nextLine();
 
-                        if (jenis == 1) {
-                            System.out.print("Masukkan Daerah Asal: ");
-                            String daerah = scanner.nextLine();
-                            daftarBuah[jumlahBuah] = new BuahLokal(namaBaru, hargaBaru, daerah);
-                        } else if (jenis == 2) {
-                            System.out.print("Masukkan Negara Asal: ");
-                            String negara = scanner.nextLine();
-                            daftarBuah[jumlahBuah] = new BuahImport(namaBaru, hargaBaru, negara);
-                        } else if (jenis == 3) {
-                            System.out.print("Masukkan Tingkat Kelangkaan (Biasa/Langka): ");
-                            String langka = scanner.nextLine();
-                            daftarBuah[jumlahBuah] = new BuahEksotis(namaBaru, hargaBaru, langka);
-                        }
-                        jumlahBuah++;
-                        System.out.println("Sukses! Objek Buah berhasil diciptakan.");
-                    } else {
-                        System.out.println("Maaf, kapasitas toko penuh!");
-                    }
-                }
-                case 2 -> {
-                    System.out.println("\n--- Daftar Buah di Toko ---");
-                    if (jumlahBuah == 0) {
-                        System.out.println("Belum ada data buah yang tersimpan.");
-                    } else {
-                        for (int i = 0; i < jumlahBuah; i++) {
-                            System.out.print((i + 1) + ". ");
-                            daftarBuah[i].tampilkanInfo();
-                            simulasiKonsumsi(daftarBuah[i]);
-
-                            daftarBuah[i].hitungMasaKedaluwarsa();
-
-                            if (daftarBuah[i] instanceof DapatDikupas) {
-                                DapatDikupas itemBisaDikupas = (DapatDikupas) daftarBuah[i];
-                                itemBisaDikupas.prosesKupas();
-                            }
-
-                            if (daftarBuah[i] instanceof DapatDibuatJus) {
-                                DapatDibuatJus itemBisaDiJus = (DapatDibuatJus) daftarBuah[i];
-                                itemBisaDiJus.buatJus(2);
-                            }
-                            System.out.println();
+                        if (menuP == 1) {
+                            System.out.print("Masukkan ID Pelanggan: ");
+                            String id = scanner.nextLine();
+                            System.out.print("Masukkan Nama: ");
+                            String nama = scanner.nextLine();
+                            toko.tambahPelanggan(new Pelanggan(id, nama));
+                        } else if (menuP == 2) {
+                            System.out.print("Masukkan ID yang dicari: ");
+                            toko.cariPelanggan(scanner.nextLine());
+                        } else if (menuP == 3) {
+                            toko.lihatSemuaPelanggan();
                         }
                     }
-                    System.out.println("* Total Macam Buah Terdaftar: " + Buah.totalBuah);
-                    System.out.print("Tekan Enter untuk melanjutkan...");
-                    scanner.nextLine();
-                }
-                case 3 -> {
-                    System.out.println("\n-- Fitur Cari --");
-                    System.out.println("1. Cari berdasarkan Nama Teks (String)");
-                    System.out.println("2. Cari berdasarkan Harga (Integer)");
-                    System.out.print("Pilih (1/2): ");
-                    int modeCari = scanner.nextInt();
-                    scanner.nextLine();
+                    case 5 -> {
+                        System.out.println("\n-- Sistem Transaksi --");
+                        System.out.print("Masukkan ID Pelanggan: ");
+                        String inputId = scanner.nextLine();
+                        Pelanggan p = toko.getPelanggan(inputId);
 
-                    if (modeCari == 1) {
-                        System.out.print("Masukkan Nama: ");
-                        String cariNama = scanner.nextLine();
-                        cariBuah(cariNama, daftarBuah, jumlahBuah);
-                    } else if (modeCari == 2) {
-                        System.out.print("Masukkan Harga: Rp");
-                        int cariHarga = scanner.nextInt();
-                        cariBuah(cariHarga, daftarBuah, jumlahBuah);
-                    } else {
+                        if (p == null) {
+                            System.out.println("Gagal: Pelanggan belum terdaftar!");
+                        } else if (toko.getJumlahBuah() == 0) {
+                            System.out.println("Gagal: Belum ada buah di sistem.");
+                        } else {
+                            toko.lihatSemuaBuah();
+                            System.out.print("Pilih Nomor Buah (1-" + toko.getJumlahBuah() + "): ");
+                            int noBuah = scanner.nextInt() - 1;
+                            System.out.print("Berat (Kg): ");
+                            double berat = scanner.nextDouble();
+                            scanner.nextLine();
+
+                            if (noBuah >= 0 && noBuah < toko.getJumlahBuah()) {
+                                Buah item = toko.getBuah(noBuah);
+
+                                TransaksiPembelian.prosesBeli(p, item, berat);
+                            } else {
+                                System.out.println("Nomor buah tidak valid!");
+                            }
+                        }
+                    }
+                    case 6 ->
+                        toko.bacaLogTransaksi();
+                    case 7 -> {
+                        System.out.println("Menyimpan sesi ke database internal...");
+                        toko.simpanDataKeFile();
+                        System.out.println("Terima kasih telah berbelanja di Smart Fruit Store!");
+                        isRunning = false;
+                    }
+                    default ->
                         System.out.println("Pilihan tidak valid.");
-                    }
-                    System.out.print("Tekan Enter untuk melanjutkan...");
-                    scanner.nextLine();
                 }
-                case 4 -> {
-                    System.out.println("Terima kasih telah menggunakan Smart FruitStore!");
-                    isRunning = false;
-                }
-                default ->
-                    System.out.println("Pilihan tidak valid!");
+            } catch (InputMismatchException e) {
+                System.out.println("\n[FATAL ERROR] Input tidak valid! Anda harus memasukkan angka.");
+                scanner.nextLine();
+            } catch (Exception e) {
+                System.out.println("\n[ERROR SISTEM] Terjadi kegagalan: " + e.getMessage());
             }
         }
         scanner.close();

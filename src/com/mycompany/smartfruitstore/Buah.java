@@ -1,44 +1,29 @@
-package com.mycompany.smartfruitstore;
+package com.rafli.smartfruitstore;
 
-public abstract class Buah {
+import java.io.Serializable;
 
-    private String nama;
-    private int harga;
-    public static int totalBuah = 0;
+public class Buah implements Serializable {
 
-    public Buah(String nama, int harga) {
-        this.nama = nama;
-        this.harga = harga;
-        totalBuah++;
-    }
+    private static final long serialVersionUID = 1L;
 
-    public String getNama() {
-        return this.nama;
-    }
+    protected String kodeBuah;
+    protected String namaBuah;
+    protected double hargaPerKg;
 
-    public void setNama(String nama) {
-        this.nama = nama;
-    }
-
-    public int getHarga() {
-        return this.harga;
-    }
-
-    public void setHarga(int harga) {
-        if (harga > 0) {
-            this.harga = harga;
-        } else {
-            System.out.println("Harga tidak valid!");
+    public Buah(String kodeBuah, String namaBuah, double hargaPerKg) throws Exception {
+        if (hargaPerKg < 0) {
+            throw new Exception("Harga buah tidak boleh minus!");
         }
+        this.kodeBuah = kodeBuah;
+        this.namaBuah = namaBuah;
+        this.hargaPerKg = hargaPerKg;
+    }
+
+    public String getNamaBuah() {
+        return namaBuah;
     }
 
     public void tampilkanInfo() {
-        System.out.printf("Nama: %-15s | Harga: Rp%d%n", this.nama, this.harga);
+        System.out.printf("Kode: %-5s | Buah: %-15s | Harga/Kg: Rp %,.2f\n", kodeBuah, namaBuah, hargaPerKg);
     }
-
-    public void caraKonsumsi() {
-        System.out.println("-> Cara Konsumsi: Buah ini bisa langsung dimakan.");
-    }
-
-    public abstract void hitungMasaKedaluwarsa();
 }

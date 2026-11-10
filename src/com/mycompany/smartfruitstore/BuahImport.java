@@ -1,6 +1,7 @@
 package com.mycompany.smartfruitstore;
 
 public class BuahImport extends Buah implements DapatDikupas {
+
     private String negaraAsal;
 
     public BuahImport(String nama, int harga, String negaraAsal) {
@@ -10,7 +11,7 @@ public class BuahImport extends Buah implements DapatDikupas {
 
     @Override
     public void tampilkanInfo() {
-        System.out.printf("[Import]  Nama: %-10s | Harga: Rp%-7d | Negara: %s%n", 
+        System.out.printf("[Import]  Nama: %-10s | Harga: Rp%-7d | Negara: %s%n",
                 super.getNama(), super.getHarga(), this.negaraAsal);
     }
 
