@@ -7,7 +7,7 @@ public class TransaksiPembelian {
 
     public static void prosesBeli(Pelanggan pelanggan, Buah buah, double berat) {
         System.out.println("\n===== NOTA PEMBELIAN =====");
-        System.out.println("Pelanggan : " + pelanggan.getNama() + " (" + pelanggan.getIdPelanggan() + ")");
+        System.out.println("Pelanggan : " + pelanggan.getNama() + " (" + pelanggan.getId() + ")");
         System.out.println("Item      : " + buah.getNamaBuah());
         System.out.println("Berat     : " + berat + " Kg");
         System.out.println("Status    : Berhasil dicatat.");
